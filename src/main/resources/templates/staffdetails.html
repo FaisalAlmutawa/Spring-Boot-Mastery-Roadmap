@@ -12,12 +12,16 @@
     <td>Titel</td>
     <td>Salary</td>
 </tr>
-<tr>
-    <td th:text="${staff.staffName}"></td>
-    <td th:text="${staff.staffTitle}"></td>
-    <td th:text="${staff.staffSalary}"></td>
-</table>
+<tr th:object="${staff}">
+    <td th:text="*{staffName}"></td>
+    <td th:text="*{staffTitle}"></td>
+    <td >
+        <p th:if="*{staffSalary < 20000}">The condition has been met</p><!-- لو تحقق الشرط يشتغل-->
+        <p th:text="*{staffSalary > }"></p>
+        <p th:unless="*{staffSalary > 1000}">The condition was not met</p>   <!-- لو ما تحقق الشرط يشتغل-->
+    </td>
 </tr>
+</table>
 </body>
 
 </html>
